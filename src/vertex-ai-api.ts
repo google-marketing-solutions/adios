@@ -96,17 +96,17 @@ export class VertexAiApi {
    * @constructor
    *
    * @param {string} _projectId - Your Google Cloud Project ID. This is required.
-   * @param {string} [_region='global'] - The region where your AI resources are located (e.g., 'us-central1', 'europe-west4'). Defaults to 'us-central1'.
+   * @param {string} [_region='global'] - The region where your AI resources are located (e.g., 'us-central1', 'europe-west4'). Defaults to 'global'.
    * @param {string} [_apiEndpoint='aiplatform.googleapis.com'] - The base API endpoint for Gemini. Usually, you won't need to change this.
-   * @param {string} [_geminiModel='gemini-3.8-flash'] - The specific Gemini model for text generation tasks (e.g., 'gemini-1.5-flash'). Defaults to the latest flash model.
-   * @param {string} [_imageGenerationModel='imagegeneration'] - The model for image generation tasks.
+   * @param {string} [_geminiModel='gemini-3.8-flash'] - The specific Gemini model for text generation tasks (e.g., 'gemini-3.8-flash'). Defaults to the latest flash model.
+   * @param {string} [_imageGenerationModel='gemini-3.1-flash-image'] - The model for image generation tasks.
    */
   constructor(
     private _projectId: string,
     private _region = 'global',
     private _apiEndpoint = 'aiplatform.googleapis.com',
     private _geminiModel = 'gemini-3.8-flash',
-    private _imageGenerationModel = 'imagegeneration'
+    private _imageGenerationModel = 'gemini-3.1-flash-image'
   ) {}
   /**
    * Constructs the API endpoint URL for the specified Gemini model.
@@ -201,6 +201,11 @@ export class VertexAiApi {
       );
       if (imagePart?.inlineData?.data) {
         generatedImagesBase64.push(imagePart.inlineData.data);
+      } else {
+        console.warn(
+          `Image generation candidate ${i + 1}/${sampleCount} returned without inlineData:`,
+          result.getContentText('UTF-8')
+        );
       }
     }
     return generatedImagesBase64;
