@@ -140,6 +140,7 @@ Mandatory fields:
 Other Parameters:
 
 - **Preset Parameters**: Several parameters in the "Config" sheet come with preset values. You can modify these if needed based on your specific requirements.
+ * Default AI model settings in **Adios v1.4** use `gemini-3.8-flash` (`Gemini Model`), `gemini-3.1-flash-image` (`Image Generation Model`), and `global` (`GCP Region`).
 - **Optional Parameters**: Adios offers additional optional parameters to fine-tune its behavior.
 
 ## Assets generation
