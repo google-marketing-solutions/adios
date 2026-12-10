@@ -98,13 +98,16 @@ Note: these features can be used separately, e.g. you can just upload images to 
 
 https://github.com/google-marketing-solutions/adios/assets/3335483/f22172d3-38f1-4fdb-b366-67a33700180e
 
-1. Make a copy of the [template Spreadsheet: Adios v1.3](https://docs.google.com/spreadsheets/d/1e4OXlUaAYI1B0n7j5WOGEbzNsmAAFfkGg8rXZXejk3c/edit?usp=sharing) (in the main menu `File > Make a copy`). Earlier versions:
+## Installation Guide
 
-   - [Adios v1.2](https://docs.google.com/spreadsheets/d/1DUNphGZIRL6mPDyrqgXErL-7p-gs0WmTqIjZl2ZXdSM/edit?usp=sharing)
-   - [Adios v1.1](https://docs.google.com/spreadsheets/d/1A0UbhSiF1ox47WUbA4VZ4oh4WlwzbRbkuQHQshHNWiU/edit?usp=sharing&resourcekey=0-283C6nDIyps8TKhcgtxXeQ)
-   - [Adios 1.0](https://docs.google.com/spreadsheets/d/1YnFCTif5ruLqs4qJIMcJmvejMEhvFHBzkBwfDp_oWRE/edit?resourcekey=0-mj_eJDv4XRwv2zwOJnYXug)
+1. Join the [adios-users Google Group](https://groups.google.com/g/adios-users) to get access to the template, then make a copy of the [template Spreadsheet: Adios v1.4](https://docs.google.com/spreadsheets/d/1qKlLYxp1SSpFUGVMxP1SHtQiabSa2b9-_YnNpOhP92w/copy?resourcekey=0-3xD6kJc1N_smxD6ku7n78w). Earlier versions:
+  * [Adios v1.3](https://docs.google.com/spreadsheets/d/1e4OXlUaAYI1B0n7j5WOGEbzNsmAAFfkGg8rXZXejk3c/edit?usp=sharing)
+  * [Adios v1.2](https://docs.google.com/spreadsheets/d/1DUNphGZIRL6mPDyrqgXErL-7p-gs0WmTqIjZl2ZXdSM/edit?usp=sharing)
+  * [Adios v1.1](https://docs.google.com/spreadsheets/d/1A0UbhSiF1ox47WUbA4VZ4oh4WlwzbRbkuQHQshHNWiU/edit?usp=sharing&resourcekey=0-283C6nDIyps8TKhcgtxXeQ)
+  * [Adios 1.0](https://docs.google.com/spreadsheets/d/1YnFCTif5ruLqs4qJIMcJmvejMEhvFHBzkBwfDp_oWRE/edit?resourcekey=0-mj_eJDv4XRwv2zwOJnYXug)
 
-1. Create or use an existing [Google Cloud Platform](https://console.cloud.google.com/) (GCP) project
+
+2. Create or use an existing [Google Cloud Platform](https://console.cloud.google.com/) (GCP) project
 
    - Ensure that billing is enabled on the project
    - Enable the [Google Ads API](https://console.cloud.google.com/apis/api/googleads.googleapis.com)
@@ -112,14 +115,14 @@ https://github.com/google-marketing-solutions/adios/assets/3335483/f22172d3-38f1
    - Configure [OAuth consent](https://console.cloud.google.com/apis/credentials/consent) (if you haven't done before for this project)
    - If you would like to generate images, make sure that you have access to the [Vertex AI API](https://cloud.google.com/vertex-ai/docs/generative-ai/image/overview)
 
-1. On the copied Spreadsheet, open Extensions > Apps Script
+3. On the copied Spreadsheet, open Extensions > Apps Script
 
-1. Go to Project Settings and [change the GCP project](https://developers.google.com/apps-script/guides/cloud-platform-projects).
+4. Go to Project Settings and [change the GCP project](https://developers.google.com/apps-script/guides/cloud-platform-projects).
    Learn how to [determine the project **number**](https://developers.google.com/apps-script/guides/cloud-platform-projects#determine_the_id_number_of_a_standard)
 
-1. Fill in the required configuration in the Spreadsheet, as instructed in the comments
+5. Fill in the required configuration in the Spreadsheet, as instructed in the comments
 
-1. Now you can run or schedule the Adios services using the Adios menu
+6. Now you can run or schedule the Adios services using the Adios menu
 
 ## Configuration
 
@@ -137,6 +140,7 @@ Mandatory fields:
 Other Parameters:
 
 - **Preset Parameters**: Several parameters in the "Config" sheet come with preset values. You can modify these if needed based on your specific requirements.
+ * Default AI model settings in **Adios v1.4** use `gemini-3.8-flash` (`Gemini Model`), `gemini-3.1-flash-image` (`Image Generation Model`), and `global` (`GCP Region`).
 - **Optional Parameters**: Adios offers additional optional parameters to fine-tune its behavior.
 
 ## Assets generation
@@ -241,7 +245,8 @@ If you'd like to make your own changes to the solution or contribute to it, you 
    npm install
    ```
 
-1. Make a copy of the [template Spreadsheet](https://docs.google.com/spreadsheets/d/1YnFCTif5ruLqs4qJIMcJmvejMEhvFHBzkBwfDp_oWRE/copy?resourcekey=0-mj_eJDv4XRwv2zwOJnYXug)
+1. Join the [adios-users Google Group](https://groups.google.com/g/adios-users) (if you haven't already) and make a copy of the [template Spreadsheet](https://docs.google.com/spreadsheets/d/1qKlLYxp1SSpFUGVMxP1SHtQiabSa2b9-_YnNpOhP92w/copy?resourcekey=0-3xD6kJc1N_smxD6ku7n78w)
+
 
 1. On the copied Spreadsheet, open Extensions > Apps Script
 
