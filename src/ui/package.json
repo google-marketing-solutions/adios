@@ -23,6 +23,7 @@
     "@angular/router": "^16.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
+    "vite": "^4.5.14",
     "zone.js": "~0.13.0"
   },
   "devDependencies": {
@@ -37,5 +38,12 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
     "typescript": "~5.0.2"
+  },
+  "overrides": {
+    "@angular-devkit/build-angular": {
+      "vite": "^4.5.14"
+    },
+    "flatted": "^3.4.2",
+    "serialize-javascript": "~7.0.3"
   }
 }
